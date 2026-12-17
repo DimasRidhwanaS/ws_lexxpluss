@@ -1,0 +1,68 @@
+# slam_toolbox parameters (port of ROS1 GMapping config).
+# Online async mode (slam_toolbox's equivalent of GMapping's on-line mapping).
+# Topic conventions:
+#   /odom         -- /odom is provided by the diff_drive_controller
+#   /odom/filtered -- EKF output (use this for /odom topic in slam_toolbox)
+#   /scan         -- 2D laser scan
+#   /map          -- slam_toolbox publishes the map here
+
+slam_toolbox:
+  ros__parameters:
+    # Plugin params
+    plugin_lib_names:
+      - "slam_toolbox::LandmarkTypes"
+      - "slam_toolbox::GraphDeserialization"
+      - "slam_toolbox::LoopClosure"
+      - "slam_toolbox::PoseGraph"
+
+    # General
+    use_sim_time: true
+    debug_logging: false
+    throttle_scans: 1
+    transform_publish_period: 0.05  # 20 Hz
+    map_update_interval: 0.5        # ROS1 had 0.5
+    resolution: 0.05
+    max_laser_range: 30.0
+    minimum_time_interval: 0.5
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    odom_frame: "odom"
+    map_frame: "map"
+    base_frame: "base_footprint"
+    scan_topic: "/scan"
+    mode: "mapping"  # on-line async
+
+    # Correlation parameters (range/k angle thresholds; GMapping equivalents)
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+
+    # Loop closure
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+    loop_max_conservative_dist: 3.0
+    loop_min_travel_dist: 0.5
+    loop_min_travel_heading: 0.45
+    loop_max_recovery_attempts: 3
+    loop_match_likely_multiplier: 2.0
+
+    # Pose graph
+    graph_search_max_iterations: 50
+    graph_search_space_dimension: 10.0
+    graph_search_space_resolution: 0.05
+    graph_search_min_score: 0.15
+    graph_search_min_score_factor: 0.5
+
+    # Solver
+    minimum_travel_distance: 0.5
+    minimum_travel_heading: 0.5
+    scan_buffer_maximum_scan_distance: 30.0
+    scan_buffer_angular_distance: 0.5
+    scan_buffer_length: 200
+    scan_queue_size: 10
+    use_pose_expiration: true
+    pose_expiration_max_distance: 0.05
+    pose_expiration_min_travel_distance: 0.01
+    pose_expiration_max_angle: 0.087
+    pose_expiration_min_unique_publishes: 1

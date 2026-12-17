@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<robot name="lex_robot_top" xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <!--
+    Top-level xacro: this is what the launch file loads.
+    Replaces the ROS1 `lex_robot_with_ur3e.urdf.xacro` minus the UR3e mount.
+  -->
+  <xacro:include filename="$(find lex_simulation)/urdf/lex_base/lex_robot_description.urdf.xacro" />
+
+</robot>

@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<robot name="imu_sensor" xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <!-- IMU sensor.
+       ROS2 port: replaced the Gazebo Classic <gazebo><plugin
+       filename="libgazebo_ros_imu_sensor.so"> with a Gazebo SDF <sensor> block.
+       The actual ROS2 topic publication (/imu/data) is wired in the launch file
+       via ros_gz_bridge (gz.msgs.IMU -> sensor_msgs/msg/Imu). -->
+  <xacro:macro name="imu_sensor" params="parent xyz rpy topic_name:=/imu/data frame_name:=imu_link">
+
+    <joint name="imu_joint" type="fixed">
+      <parent link="${parent}" />
+      <child link="${frame_name}" />
+      <origin xyz="${xyz}" rpy="${rpy}" />
+    </joint>
+
+    <link name="${frame_name}">
+      <visual>
+        <geometry>
+          <box size="0.04 0.04 0.01" />
+        </geometry>
+        <material name="imu_color">
+          <color rgba="0.0 0.4 0.0 1.0" />
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="0.04 0.04 0.01" />
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.01" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia ixx="0.000001" ixy="0.0" ixz="0.0"
+                 iyy="0.000001" iyz="0.0"
+                 izz="0.000001" />
+      </inertial>
+    </link>
+
+    <gazebo reference="${frame_name}">
+      <sensor name="imu_sensor" type="imu">
+        <pose>0 0 0 0 0 0</pose>
+        <visualize>false</visualize>
+        <update_rate>100</update_rate>
+        <imu>
+          <angular_velocity>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.01</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.01</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.01</stddev>
+              </noise>
+            </z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.017</stddev>
+              </noise>
+            </x>
+            <y>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.017</stddev>
+              </noise>
+            </y>
+            <z>
+              <noise type="gaussian">
+                <mean>0.0</mean>
+                <stddev>0.017</stddev>
+              </noise>
+            </z>
+          </linear_acceleration>
+        </imu>
+        <!-- ros_gz_bridge publishes the topic; the SDF sensor block is sufficient. -->
+        <topic>${topic_name}</topic>
+      </sensor>
+      <material>Gazebo/Green</material>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>

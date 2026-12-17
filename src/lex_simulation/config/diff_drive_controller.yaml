@@ -1,0 +1,58 @@
+# ros2_control controller_manager YAML for the lex_robot base.
+#
+# Loaded by gz_ros2_control via the <parameters> tag in
+# lex_robot_description.urdf.xacro. The two controllers listed here are
+# spawned at launch by `ros2 run controller_manager spawner`.
+#
+# Wheel separation = 2 * (body_radius + wheel_width/2) = 2 * (0.2 + 0.025) = 0.45 m
+# Wheel diameter   = 2 * wheel_radius = 2 * 0.06 = 0.12 m
+#
+# The diff_drive_controller reads the wheel joint positions from the
+# joint_state_broadcaster, computes odometry, and exposes geometry_msgs/Twist
+# input on /diff_drive_controller/cmd_vel (the standard ros2_control diff_drive
+# interface) and nav_msgs/Odometry on /diff_drive_controller/odom. Twist mux
+# / remapping is wired in the launch file if needed.
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+
+    # Distance between left and right wheel centers in meters.
+    wheel_separation: 0.45
+    wheel_radius: 0.06
+
+    publish_rate: 50.0
+    cmd_vel_timeout: 0.5
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+
+    publish_odom_tf: true
+    publish_wheel_tf: true
+
+    # Diff-drive kinematic limits, mirrored from the ROS1 DWA config so the
+    # robot has the same physical envelope.
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 0.5
+    linear.x.min_velocity: -0.5
+    linear.x.has_acceleration_limits: true
+    linear.x.max_acceleration: 0.5
+    linear.x.min_acceleration: -0.5
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 1.0
+    angular.z.min_velocity: -1.0
+    angular.z.has_acceleration_limits: true
+    angular.z.max_acceleration: 2.0
+    angular.z.min_acceleration: -2.0
+
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001]

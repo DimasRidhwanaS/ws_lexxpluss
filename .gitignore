@@ -1,0 +1,41 @@
+build/
+install/
+log/
+
+# External packages (not in scope for v1)
+/src/universal_robot/
+/src/gazebo_models_worlds_collection/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+
+# ROS generated files
+*.msg.autosave
+*.srv.autosave
+*.action.autosave
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+
+# Colcon metadata
+.colcon/

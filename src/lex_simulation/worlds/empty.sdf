@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="empty">
+
+    <!-- Sun + lights -->
+    <include>
+      <uri>/gazebo/sun</uri>
+    </include>
+    <scene>
+      <shadows>true</shadows>
+      <grid>false</grid>
+    </scene>
+
+    <!-- Ground plane (use gz's built-in model) -->
+    <include>
+      <uri>/worlds/ground_plane</uri>
+    </include>
+
+    <physics name="1ms" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+  </world>
+</sdf>
