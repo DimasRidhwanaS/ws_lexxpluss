@@ -1,0 +1,7 @@
+[submodule "src/universal_robot"]
+	path = src/universal_robot
+	url = https://github.com/ros-industrial/universal_robot.git
+	branch = noetic-devel
+[submodule "src/gazebo_models_worlds_collection"]
+	path = src/gazebo_models_worlds_collection
+	url = https://github.com/leonhartyao/gazebo_models_worlds_collection.git
