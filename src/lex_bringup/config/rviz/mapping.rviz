@@ -494,7 +494,7 @@ Visualization Manager:
           Topic: /particlecloud
           Unreliable: false
           Value: true
-      Enabled: true
+      Enabled: false
       Name: Localization
   Enabled: true
   Global Options:

@@ -10,7 +10,7 @@
     <arg name="odom_topic"      default="/odom/filtered" />
     <arg name="cmd_vel_topic"   default="/cmd_vel" />
 
-    <arg name="map_file"                default="$(find lex_navigation)/maps/warehouse.yaml" />
+    <arg name="map_file"                default="$(find lex_navigation)/maps/warehouse_all_box.yaml" />
     <arg name="move_base_config"        default="$(find lex_bringup)/config/0_move_base_config.yaml" />
     <arg name="global_planner_config"   default="$(find lex_bringup)/config/1_global_planner_config.yaml" />
     <arg name="local_planner_config"    default="$(find lex_bringup)/config/2_TEB_local_planner_config.yaml" />
